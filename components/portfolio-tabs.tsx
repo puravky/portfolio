@@ -1,11 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { type CSSProperties, useState } from "react";
+import { type CSSProperties, type ReactNode, useState } from "react";
 import { Braces, BriefcaseBusiness, Cog, Construction, FileText, GraduationCap, Heart, Home, Layers3, Mail, NotebookPen, Wrench } from "lucide-react";
-import { BrandIcon } from "@/components/brand-icon";
+import { BrandIcon, type BrandName } from "@/components/brand-icon";
 import { CopyEmail } from "@/components/copy-email";
 import { PhotoStamps } from "@/components/photo-stamps";
+import { WritingsList } from "@/components/writings-list";
 import { siteConfig } from "@/site-config";
 
 type Tab = "Home" | "Works" | "Stack" | "Writings" | "Fun";
@@ -19,21 +20,29 @@ const tabs = [
 ];
 
 const stack = [
-  { icon: "nextjs" as const, title: "Next.js", group: "interfaces" },
-  { icon: "react" as const, title: "React", group: "interfaces" },
-  { icon: "typescript" as const, title: "TypeScript", group: "interfaces" },
-  { icon: "tailwind" as const, title: "Tailwind CSS", group: "interfaces" },
-  { icon: "python" as const, title: "Python", group: "systems + AI" },
-  { icon: "fastapi" as const, title: "FastAPI", group: "systems + AI" },
-  { icon: "supabase" as const, title: "Supabase", group: "data" },
-  { icon: "postgres" as const, title: "Postgres", group: "data" },
-];
+  { icon: "nextjs", title: "Next.js", purpose: "Full-stack web" },
+  { icon: "react", title: "React", purpose: "User interfaces" },
+  { icon: "typescript", title: "TypeScript", purpose: "Type safety" },
+  { icon: "tailwind", title: "Tailwind CSS", purpose: "UI styling" },
+  { icon: "nodejs", title: "Node.js", purpose: "Server runtime" },
+  { icon: "express", title: "Express", purpose: "Web APIs" },
+  { icon: "fastapi", title: "FastAPI", purpose: "Python APIs" },
+  { icon: "go", title: "Go", purpose: "Backend services" },
+  { icon: "python", title: "Python", purpose: "Automation" },
+  { icon: "langchain", title: "LangChain", purpose: "LLM workflows" },
+  { icon: "huggingface", title: "Hugging Face", purpose: "Model tooling" },
+  { icon: "supabase", title: "Supabase", purpose: "Auth & data" },
+  { icon: "postgres", title: "PostgreSQL", purpose: "Relational data" },
+  { icon: "docker", title: "Docker", purpose: "Containers" },
+  { icon: "vercel", title: "Vercel", purpose: "Web deployment" },
+] satisfies { icon: BrandName; title: string; purpose: string }[];
 
-export function PortfolioTabs() {
+export function PortfolioTabs({ homeFooter }: { homeFooter: ReactNode }) {
   const [active, setActive] = useState<Tab>("Home");
   const activeIndex = tabs.findIndex(({ label }) => label === active);
 
   return (
+    <>
     <section className="portfolio-tabs" aria-label="Portfolio sections">
       <div className="tab-list" role="tablist" aria-label="Sections" style={{ "--active-tab": activeIndex } as CSSProperties}>
         {tabs.map(({ label, icon: Icon }) => (
@@ -47,10 +56,12 @@ export function PortfolioTabs() {
         {active === "Home" && <HomePanel />}
         {active === "Works" && <WorksPanel />}
         {active === "Stack" && <StackPanel />}
-        {active === "Writings" && <WritingsPanel />}
+        {active === "Writings" && <WritingsList />}
         {active === "Fun" && <FunPanel />}
       </div>
     </section>
+    {active === "Home" && homeFooter}
+    </>
   );
 }
 
@@ -58,8 +69,8 @@ function HomePanel() {
   return (
     <div className="home-panel">
       <section className="intro-block">
-        <p className="pixel-kicker">software × systems × intelligence</p>
-        <h1>I build systems that <em>ship.</em></h1>
+        <p className="pixel-kicker">backends × systems × agents</p>
+        <h1>I build systems that <em>ship</em></h1>
         <p className="intro-copy">I’m a product-minded engineer living between software development and AI engineering - comfortable moving from an unfamiliar codebase to architecture, APIs, data, deployment, and the final interface.</p>
         <div className="contact-row">
           <div className="email-cluster"><Mail size={14} aria-hidden="true" /><a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a><CopyEmail email={siteConfig.email} /></div>
@@ -99,15 +110,18 @@ function WorksPanel() {
 
 function StackPanel() {
   return (
-    <div className="stack-panel">
-      <div className="stack-intro"><p className="pixel-label"><Layers3 size={13} /> tools I reach for</p><h2>Chosen by purpose, not identity.</h2><p>I don’t sell myself as one framework. These are the tools that appear repeatedly in the public work.</p></div>
-      <div className="stack-grid">{stack.map((item) => <article key={item.title}><BrandIcon name={item.icon} label={item.title} /><div><h3>{item.title}</h3><p>{item.group}</p></div></article>)}</div>
-    </div>
+    <ul className="stack-grid" aria-label="Technology stack">
+      {stack.map(({ icon, title, purpose }) => (
+        <li key={icon} className="stack-cell">
+          <span className="stack-logo" role="img" aria-labelledby={`stack-name-${icon}`} aria-describedby={`stack-purpose-${icon}`} tabIndex={0}>
+            <BrandIcon name={icon} />
+          </span>
+          <span className="stack-purpose" id={`stack-purpose-${icon}`}>{purpose}</span>
+          <span className="stack-name" id={`stack-name-${icon}`}>{title}</span>
+        </li>
+      ))}
+    </ul>
   );
-}
-
-function WritingsPanel() {
-  return <ComingSoon status="under construction" label="Notes from the build are on their way." />;
 }
 
 function ComingSoon({ status, label }: { status: string; label: string }) {
@@ -133,7 +147,7 @@ function FunPanel() {
         <ol className="fun-facts">
           {funFacts.map((fact, index) => <li key={fact.key}><span className="fact-index">{String(index + 1).padStart(2, "0")}</span><span className="fact-key">{fact.key}</span><p>{fact.value}</p></li>)}
         </ol>
-        <footer className="fact-artifact-footer"><span>4 entries</span><span>last updated · now</span></footer>
+        <footer className="fact-artifact-footer"><span>4 entries</span><span>last updated · 2 days ago</span></footer>
       </section>
       <div className="fun-stamps"><PhotoStamps /></div>
     </div>

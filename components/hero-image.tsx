@@ -10,7 +10,7 @@ export function HeroImage() {
           alt="A vintage computer in a sunlit hillside meadow"
           fill
           priority
-          sizes="(max-width: 700px) calc(100vw - 28px), 806px"
+          sizes="(max-width: 760px) calc(80vw - 22.4px), (max-width: 1000px) calc(80vw - 32px), 768px"
         />
       </section>
     </div>

@@ -1,31 +1,35 @@
-import { MoveUp } from "lucide-react";
-import { CompactContact } from "@/components/compact-contact";
+import { Mail } from "lucide-react";
 import { PortfolioTabs } from "@/components/portfolio-tabs";
+import { FooterMessage } from "@/components/footer-message";
 import { HeroImage } from "@/components/hero-image";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { VisitorClock } from "@/components/visitor-clock";
+import { siteConfig } from "@/site-config";
 
 export default function HomePage() {
   return (
-    <main className="crib-page" id="top">
+    <main className="crib-page">
       <header className="utility-header">
-        <a className="crib-mark" href="#top"><span>welcome to my</span><strong>DIGITAL CRIB.</strong></a>
+        <a className="crib-mark" href="#top"><span>welcome to my</span><strong>DIGITAL CRIB</strong></a>
         <div className="header-tools"><VisitorClock /><ThemeToggle /></div>
       </header>
 
       <HeroImage />
 
       <div className="content-stage">
-        <PortfolioTabs />
+        <PortfolioTabs homeFooter={
+          <section className="contact-footer" id="contact" aria-labelledby="contact-title">
+            <div className="footer-contact-row">
+              <h2 id="contact-title">Let’s build something.</h2>
+              <a href={`mailto:${siteConfig.email}`}>
+                <Mail size={15} aria-hidden="true" />
+                {siteConfig.email}
+              </a>
+            </div>
+            <FooterMessage />
+          </section>
+        } />
       </div>
-
-      <footer className="contact-footer" id="contact">
-        <div className="footer-content">
-          <div><p className="pixel-kicker">reach out</p><h2>Have something in mind?</h2><p>Drop a quick message and I’ll get back to you.</p></div>
-          <CompactContact />
-        </div>
-        <div className="footer-bottom"><span>© {new Date().getFullYear()}· Purav Kumar  All rights reserved</span><a href="#top">back to the crib <MoveUp size={13} /></a></div>
-      </footer>
     </main>
   );
 }

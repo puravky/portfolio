@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ArrowUp } from "lucide-react";
 import "@fontsource/silkscreen/400.css";
 import "@fontsource/silkscreen/700.css";
 import { GeistSans } from "geist/font/sans";
@@ -29,5 +30,27 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const jsonLd = { "@context": "https://schema.org", "@type": "Person", name: "Purav Kumar", url: "https://puravky.me", sameAs: ["https://github.com/puravky", "https://www.linkedin.com/in/puravky"], alumniOf: { "@type": "CollegeOrUniversity", name: "Delhi Technological University" } };
-  return <html lang="en" className={`${GeistSans.variable} ${GeistPixelSquare.variable}`}><body>{children}<Analytics /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} /></body></html>;
+  return (
+    <html lang="en" className={`${GeistSans.variable} ${GeistPixelSquare.variable}`}>
+      <body id="top">
+        {children}
+        <footer className="footer-signoff">
+          <div className="footer-signoff-group">
+            <span>Purav Kumar</span>
+            <span aria-hidden="true">|</span>
+            <span>© {new Date().getFullYear()}</span>
+            <span aria-hidden="true">|</span>
+            <span>All rights reserved</span>
+          </div>
+          <div className="footer-signoff-group">
+            <span>visitor count: <span className="visitor-count">1021</span></span>
+            <span aria-hidden="true">|</span>
+            <a href="#top">Back to top <ArrowUp size={16} aria-hidden="true" /></a>
+          </div>
+        </footer>
+        <Analytics />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      </body>
+    </html>
+  );
 }
