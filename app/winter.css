@@ -1,0 +1,169 @@
+:root.winter {
+  --ice: #a1d6ff;
+  --page: #0b111b;
+  --surface: rgba(20,32,48,.78);
+  --surface-solid: #192536;
+  --text: #eff6ff;
+  --muted: #abbacc;
+  --line: rgba(191,220,255,.14);
+  --grid-line: rgba(191,220,255,.08);
+}
+:root.winter[data-theme="light"] {
+  --ice: #386d9f;
+  --page: #f2f7fc;
+  --surface-solid: #e6eff8;
+  --text: #142337;
+  --muted: #536578;
+  --line: rgba(42,73,107,.14);
+  --grid-line: rgba(42,73,107,.105);
+}
+.winter body {
+  background-image: radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--ice) 14%, transparent), transparent 38%);
+}
+
+.snowfall {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 22;
+  color: var(--ice);
+  mask-image: linear-gradient(90deg, black, #0004 30% 70%, black);
+}
+.snowfall i {
+  position: absolute;
+  width: 2px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: .65;
+}
+.snowfall i:nth-child(3n) {
+  width: 4px;
+  box-shadow: 0 0 5px currentColor;
+  opacity: .45;
+}
+.snowfall i:nth-child(5n) {
+  width: 3px;
+  --drift: -32px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .snowfall i {
+    top: -8px !important;
+    animation: snowfall linear infinite;
+  }
+}
+@keyframes snowfall {
+  30% { transform: translate(var(--drift, 28px), 30vh); }
+  70% { transform: translate(0, 70vh); }
+  100% { transform: translate(var(--drift, 28px), calc(100vh + 16px)); }
+}
+@media (max-width: 600px) {
+  .snowfall i:nth-child(even) { display: none; }
+}
+
+.winter .crib-mark strong { position: relative; }
+.winter .crib-mark strong::before {
+  content: "";
+  position: absolute;
+  width: 1.2em;
+  aspect-ratio: 4 / 3;
+  left: -.52em;
+  top: -.45em;
+  background: url(/winter-hat.svg) center / contain no-repeat;
+  transform: rotate(-24deg);
+}
+.winter .hero-photo { filter: saturate(.76); }
+.winter .image-hero::after {
+  background: linear-gradient(155deg, #a4d9ff22, #619bda22);
+  box-shadow: inset 0 0 24px #def2ff50;
+  opacity: 1;
+}
+.snow-cap {
+  position: absolute;
+  z-index: 21;
+  width: 80%;
+  left: 10%;
+  top: -8px;
+  height: 18px;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 1px #31536f66);
+}
+.fairy-lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 30%;
+  fill: #fff3b8;
+  pointer-events: none;
+}
+.fairy-lights ellipse { filter: drop-shadow(0 0 4px #ffb22c) drop-shadow(0 0 7px #ffbd52); }
+.fairy-lights g:nth-child(4n) { fill: #ff887e; }
+.fairy-lights g:nth-child(4n + 2) { fill: #aaffdb; }
+.winter-divider {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--page);
+  box-shadow: 0 0 0 6px var(--page);
+  color: var(--ice);
+}
+
+.winter .portfolio-tabs::before,
+.winter .writing-back::after {
+  content: "";
+  pointer-events: none;
+  background: url(/holly.svg) center / contain no-repeat;
+  width: 24px;
+  height: 18px;
+}
+.winter .portfolio-tabs::before {
+  position: absolute;
+  z-index: 13;
+  right: 2%;
+  top: -12px;
+  transform: rotate(16deg);
+}
+.winter .writing-back::after { display: inline-block; margin-left: 6px; }
+.winter .footer-signoff::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  right: 6px;
+  width: 48px;
+  height: 26px;
+  background: url(/winter-pines.svg) bottom / contain no-repeat;
+  pointer-events: none;
+}
+
+.winter .intro-block h1 em,
+.winter .stack-cell,
+.winter .coming-soon { position: relative; }
+.winter .intro-block h1 em::after,
+.winter .stack-cell:is(:hover, :focus-within)::after,
+.winter .coming-soon::after,
+.winter .stamp-photo::after,
+.winter .writing-thumbnail::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 12px;
+  height: 12px;
+  background: #ffcd71;
+  clip-path: polygon(40% 0,60% 0,60% 30%,70% 30%,70% 40%,100% 40%,100% 60%,70% 60%,70% 70%,60% 70%,60% 100%,40% 100%,40% 70%,30% 70%,30% 60%,0 60%,0 40%,30% 40%,30% 30%,40% 30%);
+  pointer-events: none;
+}
+.winter .intro-block h1 em::after { right: -18px; top: 0; }
+.winter .coming-soon::after { right: 12%; top: 20%; }
+@media (prefers-reduced-motion: no-preference) {
+  .winter .intro-block h1 em::after,
+  .winter .coming-soon::after { animation: twinkle 4s ease-in-out infinite; }
+  .fairy-lights g:nth-child(odd) { animation: twinkle 5s ease-in-out infinite alternate; }
+  .fairy-lights g:nth-child(3n) { animation-delay: -2s; }
+}
+@keyframes twinkle {
+  0%, 70%, 100% { opacity: 1; }
+  85% { opacity: .35; }
+}

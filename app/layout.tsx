@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { ArrowUp } from "lucide-react";
+import { ArrowUp, Snowflake } from "lucide-react";
 import "@fontsource/silkscreen/400.css";
 import "@fontsource/silkscreen/700.css";
 import { GeistSans } from "geist/font/sans";
 import { GeistPixelSquare } from "geist/font/pixel/square";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
+import "./winter.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://puravky.me"),
@@ -31,10 +32,21 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const jsonLd = { "@context": "https://schema.org", "@type": "Person", name: "Purav Kumar", url: "https://puravky.me", sameAs: ["https://github.com/puravky", "https://www.linkedin.com/in/puravky"], alumniOf: { "@type": "CollegeOrUniversity", name: "Delhi Technological University" } };
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistPixelSquare.variable}`}>
+    <html lang="en" className={`${GeistSans.variable} ${GeistPixelSquare.variable} winter`}>
       <body id="top">
+        <div className="snowfall" aria-hidden="true">
+          {Array.from({ length: 64 }, (_, i) => (
+            <i key={i} style={{
+              left: `${(i * 37) % 100}%`,
+              top: `${(i * 61) % 101}%`,
+              animationDuration: `${14 + (i * 7) % 15}s`,
+              animationDelay: `-${(i * 13) % 29}s`,
+            }} />
+          ))}
+        </div>
         {children}
         <footer className="footer-signoff">
+          <Snowflake className="winter-divider" size={16} aria-hidden="true" />
           <div className="footer-signoff-group">
             <span>Purav Kumar</span>
             <span aria-hidden="true">|</span>
