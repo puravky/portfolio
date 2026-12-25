@@ -2,10 +2,11 @@
 
 import Image from "next/image";
 import { type CSSProperties, type ReactNode, useState } from "react";
-import { Braces, BriefcaseBusiness, Cog, Construction, FileText, GraduationCap, Heart, Home, Layers3, Mail, NotebookPen, Wrench } from "lucide-react";
+import { Braces, BriefcaseBusiness, FileText, GraduationCap, Heart, Home, Layers3, Mail, NotebookPen, Wrench } from "lucide-react";
 import { BrandIcon, type BrandName } from "@/components/brand-icon";
 import { CopyEmail } from "@/components/copy-email";
 import { PhotoStamps } from "@/components/photo-stamps";
+import { WorksPanel } from "@/components/works-panel";
 import { WritingsList } from "@/components/writings-list";
 import { siteConfig } from "@/site-config";
 
@@ -104,10 +105,6 @@ function HomePanel() {
   );
 }
 
-function WorksPanel() {
-  return <ComingSoon status="work in progress" label="Selected work is being prepared." />;
-}
-
 function StackPanel() {
   return (
     <ul className="stack-grid" aria-label="Technology stack">
@@ -122,10 +119,6 @@ function StackPanel() {
       ))}
     </ul>
   );
-}
-
-function ComingSoon({ status, label }: { status: string; label: string }) {
-  return <div className="coming-soon"><div className="construction-mark" aria-hidden="true"><Construction className="construction-main" /><Cog className="construction-cog" /></div><p>{status}</p><span>{label}</span></div>;
 }
 
 const funFacts = [

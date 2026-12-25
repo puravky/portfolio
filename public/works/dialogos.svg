@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+  <defs>
+    <radialGradient id="sky" cx="48%" cy="75%" r="85%">
+      <stop stop-color="#215559"/><stop offset="1" stop-color="#0b1929"/>
+    </radialGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#abeedd" opacity=".24"/>
+    </pattern>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H640V400H0z"/>
+  <path fill="url(#dots)" d="M0 0H640V400H0z"/>
+  <g transform="translate(108 156)" fill="#78f5ce">
+    <path d="M0 10H10V0H100V10H110V70H100V80H50L22 104V80H10V70H0Z"/>
+    <path fill="#0e333c" d="M21 34h12v12H21zM49 34h12v12H49zM77 34h12v12H77z"/>
+  </g>
+  <text x="244" y="219" font-family="monospace" font-size="58" letter-spacing="-3" fill="#eefafa">dialog<tspan fill="#78f5ce">OS</tspan></text>
+</svg>

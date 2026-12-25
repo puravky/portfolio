@@ -1,0 +1,50 @@
+[
+  {
+    "name": "StubbleWatch",
+    "description": "Combines satellite fire detections with wind data to warn Delhi NCR when smoke from stubble burning is likely to arrive.",
+    "technologies": ["Python", "AWS Lambda", "Bedrock"],
+    "cover": "/works/previews/stubblewatch.png",
+    "repository": "https://github.com/damnRITIJ/TrioBuilds",
+    "demo": "https://main.d2rshd6w3xwz8n.amplifyapp.com/"
+  },
+  {
+    "name": "ScoutDeck",
+    "description": "Uses AI to rank jobs, grants and hackathons against your profile and explain why each of the top five fits.",
+    "technologies": ["Next.js", "Supabase", "Tavily"],
+    "cover": "/works/previews/scoutdeck.png",
+    "repository": "https://github.com/Scout-Deck/scoutdeck",
+    "demo": "https://scout-deck.vercel.app/"
+  },
+  {
+    "name": "FinShield",
+    "description": "Scores a transaction’s fraud risk in real time by spotting unusual patterns in the amount and account balances.",
+    "technologies": ["Python", "LightGBM", "Streamlit"],
+    "cover": "/works/previews/finshield.png",
+    "repository": "https://github.com/puravky/FinShield",
+    "demo": "https://finshield67.streamlit.app/"
+  },
+  {
+    "name": "VoltKey",
+    "description": "Routes LLM requests through one API key and switches providers automatically when a model hits a rate limit.",
+    "technologies": ["FastAPI", "PostgreSQL", "Next.js"],
+    "cover": "/works/previews/voltkey.png",
+    "repository": "https://github.com/VoltKey/VoltKey",
+    "demo": "https://voltkey-topaz.vercel.app/"
+  },
+  {
+    "name": "GitSay",
+    "description": "Turns a plain English description or a Git diff into a Conventional Commit message, with short and detailed versions.",
+    "technologies": ["Next.js", "Groq", "Llama 3.3"],
+    "cover": "/works/gitsay.png",
+    "repository": "https://github.com/puravky/GitSay",
+    "demo": "https://gitsay.vercel.app/"
+  },
+  {
+    "name": "dialogOS",
+    "description": "A workspace for prototyping AI conversations, comparing responses and revisiting earlier prompts.",
+    "technologies": ["React", "TypeScript", "FastAPI"],
+    "cover": "/works/dialogos.svg",
+    "repository": null,
+    "demo": null
+  }
+]

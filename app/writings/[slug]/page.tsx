@@ -40,7 +40,7 @@ export default async function WritingPage({ params }: WritingPageProps) {
           <>
             <p className="writing-byline">Purav Kumar · <time dateTime="2026-12-16">Sep 16, 2025</time> · 3 min read</p>
             <div className="writing-cover">
-              <Image src={post.image} alt="" fill sizes="(max-width: 712px) calc(100vw - 32px), 680px" />
+              <Image src={post.image} alt="" fill sizes="(max-width: 766px) 92vw, 704px" />
             </div>
             <FirstArticle />
           </>

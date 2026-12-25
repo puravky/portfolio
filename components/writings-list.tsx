@@ -12,7 +12,7 @@ export function WritingsList() {
               <Image src={image} alt="" fill sizes="(max-width: 540px) 100px, 180px" />
             </div>
             <div>
-              <h3>{title}</h3>
+              <h2>{title}</h2>
               <p>{description}</p>
             </div>
           </Link>

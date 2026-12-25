@@ -10,7 +10,7 @@ export function HeroImage() {
           alt="A vintage computer in a sunlit hillside meadow"
           fill
           priority
-          sizes="(max-width: 760px) calc(80vw - 22.4px), (max-width: 1000px) calc(80vw - 32px), 768px"
+          sizes="(max-width: 766px) 92vw, 704px"
         />
         <svg className="fairy-lights" viewBox="0 0 210 46" aria-hidden="true">
           <path d="M0 4 Q54 54 105 8 Q160 44 210 -4" fill="none" stroke="#203930" strokeWidth="2" />
