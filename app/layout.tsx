@@ -55,7 +55,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <span>All rights reserved</span>
           </div>
           <div className="footer-signoff-group">
-            <span>visitor count: <span className="visitor-count">1021</span></span>
+            <span>visitor count: <span className="visitor-count">881</span></span>
             <span aria-hidden="true">|</span>
             <a href="#top">Back to top <ArrowUp size={16} aria-hidden="true" /></a>
           </div>

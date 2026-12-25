@@ -21,20 +21,20 @@ const tabs = [
 
 const stack = [
   { icon: "nextjs", title: "Next.js", purpose: "Full-stack web" },
-  { icon: "react", title: "React", purpose: "User interfaces" },
   { icon: "typescript", title: "TypeScript", purpose: "Type safety" },
-  { icon: "tailwind", title: "Tailwind CSS", purpose: "UI styling" },
+  { icon: "react", title: "React", purpose: "User interfaces" },
   { icon: "nodejs", title: "Node.js", purpose: "Server runtime" },
-  { icon: "express", title: "Express", purpose: "Web APIs" },
+  { icon: "express", title: "Express.js", purpose: "Web APIs" },
   { icon: "fastapi", title: "FastAPI", purpose: "Python APIs" },
-  { icon: "go", title: "Go", purpose: "Backend services" },
-  { icon: "python", title: "Python", purpose: "Automation" },
-  { icon: "langchain", title: "LangChain", purpose: "LLM workflows" },
-  { icon: "huggingface", title: "Hugging Face", purpose: "Model tooling" },
   { icon: "supabase", title: "Supabase", purpose: "Auth & data" },
-  { icon: "postgres", title: "PostgreSQL", purpose: "Relational data" },
+  { icon: "mongodb", title: "MongoDB", purpose: "Document data" },
+  { icon: "huggingface", title: "Hugging Face", purpose: "AI models" },
+  { icon: "langchain", title: "LangChain", purpose: "LLM apps" },
+  { icon: "langgraph", title: "LangGraph", purpose: "Agent workflows" },
+  { icon: "reactnative", title: "React Native", purpose: "Mobile apps" },
   { icon: "docker", title: "Docker", purpose: "Containers" },
-  { icon: "vercel", title: "Vercel", purpose: "Web deployment" },
+  { icon: "cloudflare", title: "Cloudflare", purpose: "Edge services" },
+  { icon: "github", title: "GitHub", purpose: "Code hosting" },
 ] satisfies { icon: BrandName; title: string; purpose: string }[];
 
 export function PortfolioTabs({ homeFooter }: { homeFooter: ReactNode }) {
@@ -93,11 +93,11 @@ function HomePanel() {
       <div className="journey-split">
         <section className="journey-section">
           <p className="pixel-label"><Wrench size={13} /> experience</p>
-          <div className="journey-list"><article><div className="journey-logo"><Image src="/beat22.png" alt="Beat22" width={44} height={44} /></div><div><h3>Beat22</h3><p>Sde Intern · product and platform work.</p></div><div className="journey-meta"><span>JUL 2026 - SEP 2026</span><strong>3 Months</strong></div></article></div>
+          <div className="journey-list"><article><div className="journey-logo"><Image src="/beat22.png" alt="Beat22" width={44} height={44} /></div><div><h3>Beat22</h3><p>Sde Intern · Full-stack</p></div><div className="journey-meta"><span>JUL 2026 - SEP 2026</span><strong>3 Months</strong></div></article></div>
         </section>
         <section className="journey-section education-section">
           <p className="pixel-label"><GraduationCap size={13} /> education</p>
-          <div className="journey-list"><article><div className="journey-logo dtu"><Image src="/dtu-logo.png" alt="Delhi Technological University" width={44} height={44} /></div><div><h3>Delhi Technological University</h3><p>B.Tech · Software Eng · New Delhi</p></div><div className="journey-meta"><span>Expected 2028</span><strong>4 years</strong></div></article></div>
+          <div className="journey-list"><article><div className="journey-logo dtu"><Image src="/dtu-logo.png" alt="Delhi Technological University" width={44} height={44} /></div><div><h3>Delhi Technological University</h3><p>B.Tech · Software Engineering</p></div><div className="journey-meta"><span>Expected 2028</span><strong>4 years</strong></div></article></div>
         </section>
       </div>
     </div>
@@ -131,7 +131,7 @@ function ComingSoon({ status, label }: { status: string; label: string }) {
 const funFacts = [
   { key: "players I'm watching", value: "Arda Guler, Rayan Cherki, Desire Doue" },
   { key: "design taste", value: "I’m a fan of minimalism" },
-  { key: "shows I'm watching", value: "Dexter, New Girl, Lanterns" },
+  { key: "shows I'm watching", value: "Abbott Elementary, The Penguin" },
   { key: "unusual talent", value: "I only write code after midnight, I sleep after having coffee" },
 ];
 
